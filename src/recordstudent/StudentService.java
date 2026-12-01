@@ -84,4 +84,13 @@ public class StudentService {
         for (Student s : students)
             System.out.println(s);
     }
+    public static Student searchBySurname(String surname) {
+        System.out.println("Поиск ученика: " + surname);
+        for (int i = 0; i < students.length; i++) {
+            if (students[i].getSurname().equals(surname)) {
+                return students[i];
+            }
+        }
+        return null;
+    }
 }
