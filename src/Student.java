@@ -154,19 +154,19 @@ public class Student {
     }
 
     // c) Сортировка учеников по фамилиям (пузырьком)
-//    public static void sortBySurname() {
-//        for (int i = 0; i < students.length - 1; i++) {
-//            for (int j = 0; j < students.length - 1 - i; j++) {
-//                if (students[j].getSurname()
-//                        .compareToIgnoreCase(students[j + 1].getSurname()) > 0) {
-//                    Student rab = students[j];
-//                    students[j] = students[j + 1];
-//                    students[j + 1] = rab;
-//                }
-//            }
-//        }
-//        System.out.println("\nОтсортированный по фамилиям список:");
-//        for (Student s : students)
-//            System.out.println(s);
-//    }
+    public static void sortBySurname() {
+        for (int i = 0; i < students.length - 1; i++) {
+            for (int j = 0; j < students.length - 1 - i; j++) {
+                if (students[j].getSurname()
+                        .compareToIgnoreCase(students[j + 1].getSurname()) > 0) {
+                    Student rab = students[j];
+                    students[j] = students[j + 1];
+                    students[j + 1] = rab;
+                }
+            }
+        }
+        System.out.println("\nОтсортированный по фамилиям список:");
+        for (Student s : students)
+            System.out.println(s);
+    }
 }
