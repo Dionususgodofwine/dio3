@@ -56,75 +56,75 @@ public class Student {
 
     // ==================== toString ====================
     @Override
-    public String toString() {
-        return String.format("Ученик: %-12s %-10s | класс: %2d | д.р.: %s | пол: %s",
-                surname, name, classNumber, birthDate, gender);
-    }
-
-    // ==================== Геттеры и сеттеры ====================
-
-    public String getSurname() { return surname; }
-    public void setSurname(String value) {
-        if (value == null || value.trim().isEmpty())
-            System.out.println("Недопустимое значение (фамилия)!");
-        else
-            this.surname = value.trim();
-    }
-
-    public String getName() { return name; }
-    public void setName(String value) {
-        if (value == null || value.trim().isEmpty())
-            System.out.println("Недопустимое значение (имя)!");
-        else
-            this.name = value.trim();
-    }
-
-    public int getClassNumber() { return classNumber; }
-    public void setClassNumber(int value) {
-        if (value < 1 || value > 11)
-            System.out.println("Недопустимое значение (класс 1..11)!");
-        else
-            this.classNumber = value;
-    }
-
-    public LocalDate getBirthDate() { return birthDate; }
-    public void setBirthDate(LocalDate value) {
-        if (value == null || value.isAfter(LocalDate.now()))
-            System.out.println("Недопустимое значение (дата рождения)!");
-        else
-            this.birthDate = value;
-    }
-
-    public String getGender() { return gender; }
-    public void setGender(String value) {
-        if (value == null || !(value.equals("м") || value.equals("ж")))
-            System.out.println("Недопустимое значение (пол: м/ж)!");
-        else
-            this.gender = value;
-    }
-
-    // ==================== Статические методы ====================
-
-    // Заполнение массива с клавиатуры
-    public static void fillStudents() {
-        Scanner sc = new Scanner(System.in, "cp1251");
-        System.out.print("Введите количество учеников => ");
-        int n = Integer.parseInt(sc.nextLine().trim());
-        if (n <= 0) { System.out.println("Некорректное количество!"); return; }
-        students = new Student[n];
-        System.out.println("Введите информацию об учениках:");
-        for (int i = 0; i < students.length; i++) {
-            System.out.println("Ученик " + (i + 1) + ":");
-            students[i] = new Student();
-        }
-    }
-
-    // Распечатка массива
-    public static void printStudents() {
-        System.out.println("\nСписок учеников:");
-        for (Student s : students)
-            System.out.println(s);
-    }
+//    public String toString() {
+//        return String.format("Ученик: %-12s %-10s | класс: %2d | д.р.: %s | пол: %s",
+//                surname, name, classNumber, birthDate, gender);
+//    }
+//
+//    // ==================== Геттеры и сеттеры ====================
+//
+//    public String getSurname() { return surname; }
+//    public void setSurname(String value) {
+//        if (value == null || value.trim().isEmpty())
+//            System.out.println("Недопустимое значение (фамилия)!");
+//        else
+//            this.surname = value.trim();
+//    }
+//
+//    public String getName() { return name; }
+//    public void setName(String value) {
+//        if (value == null || value.trim().isEmpty())
+//            System.out.println("Недопустимое значение (имя)!");
+//        else
+//            this.name = value.trim();
+//    }
+//
+//    public int getClassNumber() { return classNumber; }
+//    public void setClassNumber(int value) {
+//        if (value < 1 || value > 11)
+//            System.out.println("Недопустимое значение (класс 1..11)!");
+//        else
+//            this.classNumber = value;
+//    }
+//
+//    public LocalDate getBirthDate() { return birthDate; }
+//    public void setBirthDate(LocalDate value) {
+//        if (value == null || value.isAfter(LocalDate.now()))
+//            System.out.println("Недопустимое значение (дата рождения)!");
+//        else
+//            this.birthDate = value;
+//    }
+//
+//    public String getGender() { return gender; }
+//    public void setGender(String value) {
+//        if (value == null || !(value.equals("м") || value.equals("ж")))
+//            System.out.println("Недопустимое значение (пол: м/ж)!");
+//        else
+//            this.gender = value;
+//    }
+//
+//    // ==================== Статические методы ====================
+//
+//    // Заполнение массива с клавиатуры
+//    public static void fillStudents() {
+//        Scanner sc = new Scanner(System.in, "cp1251");
+//        System.out.print("Введите количество учеников => ");
+//        int n = Integer.parseInt(sc.nextLine().trim());
+//        if (n <= 0) { System.out.println("Некорректное количество!"); return; }
+//        students = new Student[n];
+//        System.out.println("Введите информацию об учениках:");
+//        for (int i = 0; i < students.length; i++) {
+//            System.out.println("Ученик " + (i + 1) + ":");
+//            students[i] = new Student();
+//        }
+//    }
+//
+//    // Распечатка массива
+//    public static void printStudents() {
+//        System.out.println("\nСписок учеников:");
+//        for (Student s : students)
+//            System.out.println(s);
+//    }
 
     // a) Список учеников, у которых день рождения в текущем месяце
     public static void birthdayInCurrentMonth() {
@@ -154,19 +154,19 @@ public class Student {
     }
 
     // c) Сортировка учеников по фамилиям (пузырьком)
-    public static void sortBySurname() {
-        for (int i = 0; i < students.length - 1; i++) {
-            for (int j = 0; j < students.length - 1 - i; j++) {
-                if (students[j].getSurname()
-                        .compareToIgnoreCase(students[j + 1].getSurname()) > 0) {
-                    Student rab = students[j];
-                    students[j] = students[j + 1];
-                    students[j + 1] = rab;
-                }
-            }
-        }
-        System.out.println("\nОтсортированный по фамилиям список:");
-        for (Student s : students)
-            System.out.println(s);
-    }
+//    public static void sortBySurname() {
+//        for (int i = 0; i < students.length - 1; i++) {
+//            for (int j = 0; j < students.length - 1 - i; j++) {
+//                if (students[j].getSurname()
+//                        .compareToIgnoreCase(students[j + 1].getSurname()) > 0) {
+//                    Student rab = students[j];
+//                    students[j] = students[j + 1];
+//                    students[j + 1] = rab;
+//                }
+//            }
+//        }
+//        System.out.println("\nОтсортированный по фамилиям список:");
+//        for (Student s : students)
+//            System.out.println(s);
+//    }
 }
