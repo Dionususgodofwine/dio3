@@ -16,6 +16,9 @@ public class Main {
             System.out.println("3. Ученики с днём рождения в текущем месяце");
             System.out.println("4. Кого больше: мальчиков или девочек");
             System.out.println("5. Упорядочить учеников по фамилиям");
+            System.out.println("6. Поиск ученика по фамилии");
+            System.out.println("7. Выход");
+            System.out.print("Выберите пункт меню (1..7): ");
             System.out.println("6. Поиск (searchBySurname)");
             System.out.println("7. Выход");
             System.out.print("Выберите пункт меню (1..7): ");
@@ -34,6 +37,12 @@ public class Main {
                 case 3: Student.birthdayInCurrentMonth(); break;
                 case 4: Student.compareGenders(); break;
                 case 5: Student.sortBySurname(); break;
+                case 6:
+                    System.out.print("Введите фамилию: ");
+                    StudentService.findStudentBySurname(sc.nextLine().trim());
+                    break;
+                case 7: break cycle;
+                default:
                 case 6:
                     System.out.print("Введите фамилию: ");
                     Student found = StudentService.searchBySurname(sc.nextLine().trim());

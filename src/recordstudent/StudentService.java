@@ -84,6 +84,17 @@ public class StudentService {
         for (Student s : students)
             System.out.println(s);
     }
+    public static void findStudentBySurname(String surname) {
+        System.out.println("\nПоиск ученика по фамилии: " + surname);
+        boolean found = false;
+        for (Student s : students) {
+            if (s.getSurname().equalsIgnoreCase(surname)) {
+                System.out.println(s);
+                found = true;
+            }
+        }
+        if (!found) System.out.println("Ученик с такой фамилией не найден.");
+    }
     public static Student searchBySurname(String surname) {
         System.out.println("Поиск ученика: " + surname);
         for (int i = 0; i < students.length; i++) {
